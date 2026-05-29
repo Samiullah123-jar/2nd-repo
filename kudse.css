@@ -1,0 +1,93 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    box-shadow: rgb(0, 0, 0, 0.4) 0px 10px 10px 0px;
+}
+
+.slider{
+    width: 400%;
+    height: 100%;
+    color: #fff;
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slides{
+    width: 25%;
+    height: 100%;
+    font-size: 40px;
+    font-weight: bold;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.slides:nth-child(1){
+    background: #7a3939;
+}
+
+.slides:nth-child(2){
+    background: #e706e7;
+}
+
+.slides:nth-child(3){
+    background: #07f54f;
+}
+
+.slides:nth-child(4){
+    background: #04154d;
+}
+
+input[name="Button"]{
+    display: none;
+}
+
+.nav-dots{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    z-index: 50;
+    transform: translateX(-50%);
+    gap: 10px;
+    display: flex;
+}
+
+.nav-dots label{
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgb(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#option1:checked ~ .slider{
+    transform: translateX(0);
+}
+
+#option2:checked ~ .slider{
+    transform: translateX(-25%);
+}
+
+#option3:checked ~ .slider{
+    transform: translateX(-50%);
+}
+
+#option4:checked ~ .slider{
+    transform: translateX(-75%);
+}
+
+#option1:checked ~ .nav-dots label[for="option1"],
+#option2:checked ~ .nav-dots label[for="option2"],
+#option3:checked ~ .nav-dots label[for="option3"],
+#option4:checked ~ .nav-dots label[for="option4"]{
+    background: rgb(255, 255, 255, 1);
+    transform: scale(1.3);
+}
